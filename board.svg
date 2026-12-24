@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="2000" viewBox="0 0 2000 2000">
+<defs><linearGradient id="heatbar" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#e3f2fd"/><stop offset="33.33%" stop-color="#fff59d"/><stop offset="66.67%" stop-color="#ffab40"/><stop offset="100%" stop-color="#ef5350"/></linearGradient></defs>
+<rect x="0" y="0" width="2000" height="2000" fill="#efe9d8"/>
+<rect x="280" y="280" width="1440" height="1440" fill="#f8f4e8" stroke="#222222" stroke-width="4"/>
+<rect x="1720" y="1720" width="230" height="230" fill="rgb(243,106,75)" stroke="#222222" stroke-width="3"/>
+<path d="M1825 1820 L1859 1786 L1893 1820 Z" fill="#c1121f"/>
+<text x="1835" y="1862" text-anchor="middle" font-family="DejaVu Sans" font-size="40" font-weight="bold" fill="#111111">GO</text>
+<text x="1835" y="1912" text-anchor="middle" font-family="DejaVu Sans" font-size="32" font-weight="bold" fill="#111111">3.48%</text>
+<rect x="50" y="1720" width="230" height="230" fill="rgb(239,82,80)" stroke="#222222" stroke-width="3"/>
+<rect x="129" y="1744" width="8" height="42" fill="#222222"/>
+<rect x="149" y="1744" width="8" height="42" fill="#222222"/>
+<rect x="169" y="1744" width="8" height="42" fill="#222222"/>
+<rect x="189" y="1744" width="8" height="42" fill="#222222"/>
+<text x="165" y="1832" text-anchor="middle" font-family="DejaVu Sans" font-size="30" font-weight="bold" fill="#111111">Jail</text>
+<text x="165" y="1878" text-anchor="middle" font-family="DejaVu Sans" font-size="32" font-weight="bold" fill="#111111">7.00%</text>
+<text x="165" y="1912" text-anchor="middle" font-family="DejaVu Sans" font-size="16" fill="#222222">landings per turn</text>
+<rect x="1560" y="1720" width="160" height="230" fill="rgb(238,243,213)" stroke="#222222" stroke-width="3"/>
+<rect x="1560" y="1720" width="160" height="32" fill="#8B4513" stroke="#222222" stroke-width="1.5"/>
+<text x="1640" y="1843" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">Mediterranean</text>
+<text x="1640" y="1883" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">2.39%</text>
+<rect x="1400" y="1720" width="160" height="230" fill="rgb(238,243,213)" stroke="#222222" stroke-width="3"/>
+<text x="1480" y="1827" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="bold" fill="#111111">Community</text>
+<text x="1480" y="1852" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="bold" fill="#111111">Chest</text>
+<text x="1480" y="1889" text-anchor="middle" font-family="DejaVu Sans" font-size="27" font-weight="bold" fill="#111111">2.39%</text>
+<rect x="1240" y="1720" width="160" height="230" fill="rgb(240,243,205)" stroke="#222222" stroke-width="3"/>
+<rect x="1240" y="1720" width="160" height="32" fill="#8B4513" stroke="#222222" stroke-width="1.5"/>
+<text x="1320" y="1843" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">Baltic</text>
+<text x="1320" y="1883" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">2.43%</text>
+<rect x="1080" y="1720" width="160" height="230" fill="rgb(251,244,168)" stroke="#222222" stroke-width="3"/>
+<text x="1160" y="1843" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">Income Tax</text>
+<text x="1160" y="1883" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">2.61%</text>
+<rect x="920" y="1720" width="160" height="230" fill="rgb(249,139,69)" stroke="#222222" stroke-width="3"/>
+<rect x="920" y="1720" width="160" height="32" fill="#2B2B2B" stroke="#222222" stroke-width="1.5"/>
+<text x="1000" y="1843" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">Reading RR</text>
+<text x="1000" y="1883" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">3.30%</text>
+<rect x="760" y="1720" width="160" height="230" fill="rgb(246,244,184)" stroke="#222222" stroke-width="3"/>
+<rect x="760" y="1720" width="160" height="32" fill="#9EE2F8" stroke="#222222" stroke-width="1.5"/>
+<text x="840" y="1843" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">Oriental</text>
+<text x="840" y="1883" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">2.53%</text>
+<rect x="600" y="1720" width="160" height="230" fill="rgb(250,244,172)" stroke="#222222" stroke-width="3"/>
+<text x="680" y="1843" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">Chance</text>
+<text x="680" y="1883" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">2.59%</text>
+<rect x="440" y="1720" width="160" height="230" fill="rgb(250,244,171)" stroke="#222222" stroke-width="3"/>
+<rect x="440" y="1720" width="160" height="32" fill="#9EE2F8" stroke="#222222" stroke-width="1.5"/>
+<text x="520" y="1843" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">Vermont</text>
+<text x="520" y="1883" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">2.60%</text>
+<rect x="280" y="1720" width="160" height="230" fill="rgb(248,244,177)" stroke="#222222" stroke-width="3"/>
+<rect x="280" y="1720" width="160" height="32" fill="#9EE2F8" stroke="#222222" stroke-width="1.5"/>
+<text x="360" y="1843" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">Connecticut</text>
+<text x="360" y="1883" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">2.56%</text>
+<rect x="50" y="50" width="230" height="230" fill="rgb(247,128,71)" stroke="#222222" stroke-width="3"/>
+<circle cx="165" cy="102" r="26" fill="none" stroke="#c1121f" stroke-width="6"/>
+<circle cx="165" cy="102" r="8" fill="#c1121f"/>
+<text x="165" y="168" text-anchor="middle" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111">Free</text>
+<text x="165" y="196" text-anchor="middle" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111">Parking</text>
+<text x="165" y="244" text-anchor="middle" font-family="DejaVu Sans" font-size="32" font-weight="bold" fill="#111111">3.36%</text>
+<rect x="50" y="1560" width="230" height="160" fill="rgb(255,184,81)" stroke="#222222" stroke-width="3"/>
+<rect x="248" y="1560" width="32" height="160" fill="#E05299" stroke="#222222" stroke-width="1.5"/>
+<text x="149" y="1632" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">St. Charles</text>
+<text x="149" y="1672" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">3.05%</text>
+<rect x="50" y="1400" width="230" height="160" fill="rgb(255,177,71)" stroke="#222222" stroke-width="3"/>
+<rect x="248" y="1400" width="32" height="160" fill="#8C8C8C" stroke="#222222" stroke-width="1.5"/>
+<text x="149" y="1472" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">Electric Co.</text>
+<text x="149" y="1512" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">3.10%</text>
+<rect x="50" y="1240" width="230" height="160" fill="rgb(249,244,175)" stroke="#222222" stroke-width="3"/>
+<rect x="248" y="1240" width="32" height="160" fill="#E05299" stroke="#222222" stroke-width="1.5"/>
+<text x="149" y="1312" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">States</text>
+<text x="149" y="1352" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">2.58%</text>
+<rect x="50" y="1080" width="230" height="160" fill="rgb(255,212,116)" stroke="#222222" stroke-width="3"/>
+<rect x="248" y="1080" width="32" height="160" fill="#E05299" stroke="#222222" stroke-width="1.5"/>
+<text x="149" y="1152" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">Virginia</text>
+<text x="149" y="1192" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">2.87%</text>
+<rect x="50" y="920" width="230" height="160" fill="rgb(254,165,64)" stroke="#222222" stroke-width="3"/>
+<rect x="248" y="920" width="32" height="160" fill="#2B2B2B" stroke="#222222" stroke-width="1.5"/>
+<text x="149" y="976" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="bold" fill="#111111">Pennsylvania</text>
+<text x="149" y="1001" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="bold" fill="#111111">RR</text>
+<text x="149" y="1038" text-anchor="middle" font-family="DejaVu Sans" font-size="27" font-weight="bold" fill="#111111">3.16%</text>
+<rect x="50" y="760" width="230" height="160" fill="rgb(253,162,65)" stroke="#222222" stroke-width="3"/>
+<rect x="248" y="760" width="32" height="160" fill="#F7941D" stroke="#222222" stroke-width="1.5"/>
+<text x="149" y="832" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">St. James</text>
+<text x="149" y="872" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">3.18%</text>
+<rect x="50" y="600" width="230" height="160" fill="rgb(255,173,67)" stroke="#222222" stroke-width="3"/>
+<text x="149" y="656" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="bold" fill="#111111">Community</text>
+<text x="149" y="681" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="bold" fill="#111111">Chest</text>
+<text x="149" y="718" text-anchor="middle" font-family="DejaVu Sans" font-size="27" font-weight="bold" fill="#111111">3.12%</text>
+<rect x="50" y="440" width="230" height="160" fill="rgb(247,130,71)" stroke="#222222" stroke-width="3"/>
+<rect x="248" y="440" width="32" height="160" fill="#F7941D" stroke="#222222" stroke-width="1.5"/>
+<text x="149" y="512" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">Tennessee</text>
+<text x="149" y="552" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">3.35%</text>
+<rect x="50" y="280" width="230" height="160" fill="rgb(247,132,71)" stroke="#222222" stroke-width="3"/>
+<rect x="248" y="280" width="32" height="160" fill="#F7941D" stroke="#222222" stroke-width="1.5"/>
+<text x="149" y="352" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">New York</text>
+<text x="149" y="392" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">3.34%</text>
+<rect x="1720" y="50" width="230" height="230" fill="rgb(255,199,100)" stroke="#222222" stroke-width="3"/>
+<circle cx="1835" cy="104" r="28" fill="#222222"/>
+<text x="1835" y="114" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#ffffff">!</text>
+<text x="1835" y="168" text-anchor="middle" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111">Go To</text>
+<text x="1835" y="196" text-anchor="middle" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#111111">Jail</text>
+<text x="1835" y="244" text-anchor="middle" font-family="DejaVu Sans" font-size="32" font-weight="bold" fill="#111111">2.95%</text>
+<rect x="280" y="50" width="160" height="230" fill="rgb(255,176,71)" stroke="#222222" stroke-width="3"/>
+<rect x="280" y="248" width="160" height="32" fill="#E31B23" stroke="#222222" stroke-width="1.5"/>
+<text x="360" y="141" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">Kentucky</text>
+<text x="360" y="181" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">3.10%</text>
+<rect x="440" y="50" width="160" height="230" fill="rgb(248,137,70)" stroke="#222222" stroke-width="3"/>
+<text x="520" y="141" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">Chance</text>
+<text x="520" y="181" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">3.31%</text>
+<rect x="600" y="50" width="160" height="230" fill="rgb(255,182,77)" stroke="#222222" stroke-width="3"/>
+<rect x="600" y="248" width="160" height="32" fill="#E31B23" stroke="#222222" stroke-width="1.5"/>
+<text x="680" y="141" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">Indiana</text>
+<text x="680" y="181" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">3.06%</text>
+<rect x="760" y="50" width="160" height="230" fill="rgb(240,90,78)" stroke="#222222" stroke-width="3"/>
+<rect x="760" y="248" width="160" height="32" fill="#E31B23" stroke="#222222" stroke-width="1.5"/>
+<text x="840" y="141" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">Illinois</text>
+<text x="840" y="181" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">3.56%</text>
+<rect x="920" y="50" width="160" height="230" fill="rgb(244,114,74)" stroke="#222222" stroke-width="3"/>
+<rect x="920" y="248" width="160" height="32" fill="#2B2B2B" stroke="#222222" stroke-width="1.5"/>
+<text x="1000" y="141" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">B&amp;O RR</text>
+<text x="1000" y="181" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">3.43%</text>
+<rect x="1080" y="50" width="160" height="230" fill="rgb(255,193,92)" stroke="#222222" stroke-width="3"/>
+<rect x="1080" y="248" width="160" height="32" fill="#F2C811" stroke="#222222" stroke-width="1.5"/>
+<text x="1160" y="141" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">Atlantic</text>
+<text x="1160" y="181" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">2.99%</text>
+<rect x="1240" y="50" width="160" height="230" fill="rgb(255,193,92)" stroke="#222222" stroke-width="3"/>
+<rect x="1240" y="248" width="160" height="32" fill="#F2C811" stroke="#222222" stroke-width="1.5"/>
+<text x="1320" y="141" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">Ventnor</text>
+<text x="1320" y="181" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">2.99%</text>
+<rect x="1400" y="50" width="160" height="230" fill="rgb(254,166,64)" stroke="#222222" stroke-width="3"/>
+<rect x="1400" y="248" width="160" height="32" fill="#8C8C8C" stroke="#222222" stroke-width="1.5"/>
+<text x="1480" y="141" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">Water Works</text>
+<text x="1480" y="181" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">3.16%</text>
+<rect x="1560" y="50" width="160" height="230" fill="rgb(255,210,113)" stroke="#222222" stroke-width="3"/>
+<rect x="1560" y="248" width="160" height="32" fill="#F2C811" stroke="#222222" stroke-width="1.5"/>
+<text x="1640" y="125" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="bold" fill="#111111">Marvin</text>
+<text x="1640" y="150" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="bold" fill="#111111">Gardens</text>
+<text x="1640" y="187" text-anchor="middle" font-family="DejaVu Sans" font-size="27" font-weight="bold" fill="#111111">2.88%</text>
+<rect x="1720" y="280" width="230" height="160" fill="rgb(255,193,91)" stroke="#222222" stroke-width="3"/>
+<rect x="1720" y="280" width="32" height="160" fill="#1FA95B" stroke="#222222" stroke-width="1.5"/>
+<text x="1851" y="352" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">Pacific</text>
+<text x="1851" y="392" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">2.99%</text>
+<rect x="1720" y="440" width="230" height="160" fill="rgb(255,204,105)" stroke="#222222" stroke-width="3"/>
+<rect x="1720" y="440" width="32" height="160" fill="#1FA95B" stroke="#222222" stroke-width="1.5"/>
+<text x="1851" y="496" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="bold" fill="#111111">North</text>
+<text x="1851" y="521" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="bold" fill="#111111">Carolina</text>
+<text x="1851" y="558" text-anchor="middle" font-family="DejaVu Sans" font-size="27" font-weight="bold" fill="#111111">2.92%</text>
+<rect x="1720" y="600" width="230" height="160" fill="rgb(255,186,84)" stroke="#222222" stroke-width="3"/>
+<text x="1851" y="656" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="bold" fill="#111111">Community</text>
+<text x="1851" y="681" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="bold" fill="#111111">Chest</text>
+<text x="1851" y="718" text-anchor="middle" font-family="DejaVu Sans" font-size="27" font-weight="bold" fill="#111111">3.03%</text>
+<rect x="1720" y="760" width="230" height="160" fill="rgb(255,225,133)" stroke="#222222" stroke-width="3"/>
+<rect x="1720" y="760" width="32" height="160" fill="#1FA95B" stroke="#222222" stroke-width="1.5"/>
+<text x="1851" y="832" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">Pennsylvania</text>
+<text x="1851" y="872" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">2.79%</text>
+<rect x="1720" y="920" width="230" height="160" fill="rgb(255,237,147)" stroke="#222222" stroke-width="3"/>
+<rect x="1720" y="920" width="32" height="160" fill="#2B2B2B" stroke="#222222" stroke-width="1.5"/>
+<text x="1851" y="992" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">Short Line</text>
+<text x="1851" y="1032" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">2.72%</text>
+<rect x="1720" y="1080" width="230" height="160" fill="rgb(250,244,173)" stroke="#222222" stroke-width="3"/>
+<text x="1851" y="1152" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">Chance</text>
+<text x="1851" y="1192" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">2.59%</text>
+<rect x="1720" y="1240" width="230" height="160" fill="rgb(241,243,203)" stroke="#222222" stroke-width="3"/>
+<rect x="1720" y="1240" width="32" height="160" fill="#0066B3" stroke="#222222" stroke-width="1.5"/>
+<text x="1851" y="1312" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">Park Place</text>
+<text x="1851" y="1352" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">2.44%</text>
+<rect x="1720" y="1400" width="230" height="160" fill="rgb(241,243,204)" stroke="#222222" stroke-width="3"/>
+<text x="1851" y="1472" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">Luxury Tax</text>
+<text x="1851" y="1512" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">2.44%</text>
+<rect x="1720" y="1560" width="230" height="160" fill="rgb(255,201,101)" stroke="#222222" stroke-width="3"/>
+<rect x="1720" y="1560" width="32" height="160" fill="#0066B3" stroke="#222222" stroke-width="1.5"/>
+<text x="1851" y="1632" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="bold" fill="#111111">Boardwalk</text>
+<text x="1851" y="1672" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#111111">2.94%</text>
+<text x="1000" y="510" text-anchor="middle" font-family="DejaVu Sans" font-size="78" font-weight="bold" fill="#c1121f" letter-spacing="3">MONOPOLY</text>
+<text x="1000" y="580" text-anchor="middle" font-family="DejaVu Sans" font-size="44" font-weight="bold" fill="#1f2937" letter-spacing="2">LANDING RATES</text>
+<text x="1000" y="645" text-anchor="middle" font-family="DejaVu Sans" font-size="26" fill="#374151">Expected landings on each square per turn (5,000,000 simulated turns)</text>
+<rect x="600" y="720" width="800" height="48" fill="url(#heatbar)" stroke="#222222" stroke-width="2" rx="8"/>
+<text x="600" y="808" text-anchor="middle" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#222222">2.2%</text>
+<text x="1400" y="808" text-anchor="middle" font-family="DejaVu Sans" font-size="24" font-weight="bold" fill="#222222">3.6%+</text>
+<text x="1000" y="808" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#222222">Landings per turn color scale</text>
+<rect x="410" y="900" width="560" height="240" fill="#ffffff" stroke="#cbd5e1" stroke-width="3" rx="16"/>
+<text x="690" y="988" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#334155">Top square: Jail</text>
+<text x="690" y="1062" text-anchor="middle" font-family="DejaVu Sans" font-size="34" font-weight="bold" fill="#c1121f">7.00% landings / turn</text>
+<rect x="1030" y="900" width="560" height="240" fill="#ffffff" stroke="#cbd5e1" stroke-width="3" rx="16"/>
+<text x="1310" y="988" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#334155">Top property: Illinois</text>
+<text x="1310" y="1062" text-anchor="middle" font-family="DejaVu Sans" font-size="34" font-weight="bold" fill="#c1121f">3.56% landings / turn</text>
+<rect x="410" y="1180" width="560" height="240" fill="#ffffff" stroke="#cbd5e1" stroke-width="3" rx="16"/>
+<text x="690" y="1268" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#334155">GO landings</text>
+<text x="690" y="1342" text-anchor="middle" font-family="DejaVu Sans" font-size="34" font-weight="bold" fill="#c1121f">3.48% landings / turn</text>
+<rect x="1030" y="1180" width="560" height="240" fill="#ffffff" stroke="#cbd5e1" stroke-width="3" rx="16"/>
+<text x="1310" y="1268" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#334155">Chance 22 landings</text>
+<text x="1310" y="1342" text-anchor="middle" font-family="DejaVu Sans" font-size="34" font-weight="bold" fill="#c1121f">3.31% landings / turn</text>
+<text x="1000" y="1520" text-anchor="middle" font-family="DejaVu Sans" font-size="24" fill="#334155">Rules: stay in Jail as long as possible (GOOJF on turn 3); jail-escape doubles re-roll same turn</text>
+<text x="1000" y="1564" text-anchor="middle" font-family="DejaVu Sans" font-size="24" fill="#334155">Physical shuffled 16-card decks, held GOOJF out of deck; GO / corners show landing rates</text>
+<text x="1000" y="1630" text-anchor="middle" font-family="DejaVu Sans" font-size="22" fill="#64748b">Colored bands mark property groups and railroads/utilities. Generated mathematically in Blood.</text>
+</svg>

@@ -401,7 +401,15 @@ test "simulation invariants hold" {
     assert s.illinois_turn_end > s.kentucky_turn_end
 }
 
-pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+priv fn build_csv(sim: BoardSim) -> str {
+    let csv_text = "square,land,roll_end,turn_end\n"
+    for sq in 0..40 {
+        csv_text.push("${sq},${sim.land[sq]},${sim.roll_end[sq]},${sim.turn_end[sq]}\n")
+    }
+    csv_text
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError } {
     let turns: u64 = 5000000
     let sim = new_sim(42)
     for t in 0..turns {
@@ -409,4 +417,5 @@ pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
     }
     let report_text = build_report(sim, turns)
     std.sys.Stdio.write_out(report_text)?
+    std.sys.write_text("stats.csv", build_csv(sim))?
 }

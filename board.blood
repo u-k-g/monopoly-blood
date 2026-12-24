@@ -1,0 +1,282 @@
+namespace monopoly_blood.board
+
+// Board geometry in SVG units:
+// Outer board runs from 50 to 1950 (side length 1900).
+// Corners are 230x230, inner cells are 160 wide (230 + 9*160 + 230 = 1900).
+// Inner playable center runs from 280 to 1720 (1440x1440).
+
+priv fn pad2(n: u64) -> str {
+    if n < 10 { "0${n}" } else { "${n}" }
+}
+
+priv fn pct2(land: u64, turns: u64) -> str {
+    let scaled = (land * 10000 + turns / 2) / turns
+    "${scaled / 100}.${pad2(scaled % 100)}%"
+}
+
+priv fn clamp_f(x: f64, lo: f64, hi: f64) -> f64 {
+    if x < lo { lo } else if x > hi { hi } else { x }
+}
+
+priv fn lerp(a: f64, b: f64, t: f64) -> f64 {
+    a + (b - a) * t
+}
+
+priv fn rgb(r: f64, g: f64, b: f64) -> str {
+    "rgb(${r.to_u64()},${g.to_u64()},${b.to_u64()})"
+}
+
+// Heatmap color ramp from 2.2% to 3.6% (landings per turn), clamped outside that range.
+priv fn heat_color(land: u64, turns: u64) -> str {
+    let t = clamp_f(((land.to_f64() * 100.0) / turns.to_f64() - 2.2) / 1.4, 0.0, 1.0)
+    if t < 0.3333 {
+        let u = t / 0.3333
+        rgb(lerp(227.0, 255.0, u), lerp(242.0, 245.0, u), lerp(253.0, 157.0, u))
+    } else if t < 0.6667 {
+        let u = (t - 0.3333) / 0.3334
+        rgb(lerp(255.0, 255.0, u), lerp(245.0, 171.0, u), lerp(157.0, 64.0, u))
+    } else {
+        let u = (t - 0.6667) / 0.3333
+        rgb(lerp(255.0, 239.0, u), lerp(171.0, 83.0, u), lerp(64.0, 80.0, u))
+    }
+}
+
+priv fn band_color(sq: u64) -> str {
+    match sq {
+        1 | 3 => "#8B4513",
+        6 | 8 | 9 => "#9EE2F8",
+        11 | 13 | 14 => "#E05299",
+        16 | 18 | 19 => "#F7941D",
+        21 | 23 | 24 => "#E31B23",
+        26 | 27 | 29 => "#F2C811",
+        31 | 32 | 34 => "#1FA95B",
+        37 | 39 => "#0066B3",
+        5 | 15 | 25 | 35 => "#2B2B2B",
+        12 | 28 => "#8C8C8C",
+        _ => ""
+    }
+}
+
+// Returns (line1, line2) for property names; line2 is "" for single-line labels.
+priv fn name_lines(sq: u64) -> (str, str) {
+    match sq {
+        1 => ("Mediterranean", ""),
+        2 => ("Community", "Chest"),
+        3 => ("Baltic", ""),
+        4 => ("Income Tax", ""),
+        5 => ("Reading RR", ""),
+        6 => ("Oriental", ""),
+        7 => ("Chance", ""),
+        8 => ("Vermont", ""),
+        9 => ("Connecticut", ""),
+        11 => ("St. Charles", ""),
+        12 => ("Electric Co.", ""),
+        13 => ("States", ""),
+        14 => ("Virginia", ""),
+        15 => ("Pennsylvania", "RR"),
+        16 => ("St. James", ""),
+        17 => ("Community", "Chest"),
+        18 => ("Tennessee", ""),
+        19 => ("New York", ""),
+        21 => ("Kentucky", ""),
+        22 => ("Chance", ""),
+        23 => ("Indiana", ""),
+        24 => ("Illinois", ""),
+        25 => ("B&amp;O RR", ""),
+        26 => ("Atlantic", ""),
+        27 => ("Ventnor", ""),
+        28 => ("Water Works", ""),
+        29 => ("Marvin", "Gardens"),
+        31 => ("Pacific", ""),
+        32 => ("North", "Carolina"),
+        33 => ("Community", "Chest"),
+        34 => ("Pennsylvania", ""),
+        35 => ("Short Line", ""),
+        36 => ("Chance", ""),
+        37 => ("Park Place", ""),
+        38 => ("Luxury Tax", ""),
+        39 => ("Boardwalk", ""),
+        _ => ("", "")
+    }
+}
+
+priv fn corner_svg(sq: u64, x: u64, y: u64, land: u64, turns: u64) -> str {
+    let fill = heat_color(land, turns)
+    let l1 = match sq {
+        0 => "GO",
+        10 => "Jail",
+        20 => "Free",
+        _ => "Go To",
+    }
+    let l2 = match sq {
+        0 => "",
+        10 => "",
+        20 => "Parking",
+        _ => "Jail",
+    }
+    let svg = "<rect x=\"${x}\" y=\"${y}\" width=\"230\" height=\"230\" fill=\"${fill}\" stroke=\"#222222\" stroke-width=\"3\"/>\n"
+    if sq == 0 {
+        // GO arrow pointing left-to-right around board (right side up along right edge)
+        let ax = x + 105
+        let ay = y + 66
+        svg.push("<path d=\"M${ax} ${ay + 34} L${ax + 34} ${ay} L${ax + 68} ${ay + 34} Z\" fill=\"#c1121f\"/>\n")
+        svg.push("<text x=\"${x + 115}\" y=\"${y + 142}\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"40\" font-weight=\"bold\" fill=\"#111111\">GO</text>\n")
+        svg.push("<text x=\"${x + 115}\" y=\"${y + 192}\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"32\" font-weight=\"bold\" fill=\"#111111\">${pct2(land, turns)}</text>\n")
+        return svg
+    }
+    if sq == 10 {
+        // Jail bars motif
+        for i in 0..4 {
+            let bx = x + 79 + i * 20
+            svg.push("<rect x=\"${bx}\" y=\"${y + 24}\" width=\"8\" height=\"42\" fill=\"#222222\"/>\n")
+        }
+        svg.push("<text x=\"${x + 115}\" y=\"${y + 112}\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"30\" font-weight=\"bold\" fill=\"#111111\">Jail</text>\n")
+        svg.push("<text x=\"${x + 115}\" y=\"${y + 158}\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"32\" font-weight=\"bold\" fill=\"#111111\">${pct2(land, turns)}</text>\n")
+        svg.push("<text x=\"${x + 115}\" y=\"${y + 192}\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"16\" fill=\"#222222\">landings per turn</text>\n")
+        return svg
+    }
+    if sq == 20 {
+        svg.push("<circle cx=\"${x + 115}\" cy=\"${y + 52}\" r=\"26\" fill=\"none\" stroke=\"#c1121f\" stroke-width=\"6\"/>\n")
+        svg.push("<circle cx=\"${x + 115}\" cy=\"${y + 52}\" r=\"8\" fill=\"#c1121f\"/>\n")
+        svg.push("<text x=\"${x + 115}\" y=\"${y + 118}\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"24\" font-weight=\"bold\" fill=\"#111111\">Free</text>\n")
+        svg.push("<text x=\"${x + 115}\" y=\"${y + 146}\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"24\" font-weight=\"bold\" fill=\"#111111\">Parking</text>\n")
+        svg.push("<text x=\"${x + 115}\" y=\"${y + 194}\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"32\" font-weight=\"bold\" fill=\"#111111\">${pct2(land, turns)}</text>\n")
+        return svg
+    }
+    // 30 Go To Jail
+    svg.push("<circle cx=\"${x + 115}\" cy=\"${y + 54}\" r=\"28\" fill=\"#222222\"/>\n")
+    svg.push("<text x=\"${x + 115}\" y=\"${y + 64}\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"28\" font-weight=\"bold\" fill=\"#ffffff\">!</text>\n")
+    svg.push("<text x=\"${x + 115}\" y=\"${y + 118}\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"24\" font-weight=\"bold\" fill=\"#111111\">${l1}</text>\n")
+    svg.push("<text x=\"${x + 115}\" y=\"${y + 146}\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"24\" font-weight=\"bold\" fill=\"#111111\">${l2}</text>\n")
+    svg.push("<text x=\"${x + 115}\" y=\"${y + 194}\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"32\" font-weight=\"bold\" fill=\"#111111\">${pct2(land, turns)}</text>\n")
+    svg
+}
+
+// side: 0 = bottom (band on top), 1 = left (band on right), 2 = top (band on bottom), 3 = right (band on left)
+priv fn cell_svg(sq: u64, x: u64, y: u64, side: u64, land: u64, turns: u64) -> str {
+    let fill = heat_color(land, turns)
+    let bc = band_color(sq)
+    let (w, h): (u64, u64) = if side == 0 || side == 2 { (160, 230) } else { (230, 160) }
+    let svg = "<rect x=\"${x}\" y=\"${y}\" width=\"${w}\" height=\"${h}\" fill=\"${fill}\" stroke=\"#222222\" stroke-width=\"3\"/>\n"
+
+    if bc != "" {
+        if side == 0 {
+            svg.push("<rect x=\"${x}\" y=\"${y}\" width=\"160\" height=\"32\" fill=\"${bc}\" stroke=\"#222222\" stroke-width=\"1.5\"/>\n")
+        } else if side == 1 {
+            svg.push("<rect x=\"${x + 198}\" y=\"${y}\" width=\"32\" height=\"160\" fill=\"${bc}\" stroke=\"#222222\" stroke-width=\"1.5\"/>\n")
+        } else if side == 2 {
+            svg.push("<rect x=\"${x}\" y=\"${y + 198}\" width=\"160\" height=\"32\" fill=\"${bc}\" stroke=\"#222222\" stroke-width=\"1.5\"/>\n")
+        } else {
+            svg.push("<rect x=\"${x}\" y=\"${y}\" width=\"32\" height=\"160\" fill=\"${bc}\" stroke=\"#222222\" stroke-width=\"1.5\"/>\n")
+        }
+    }
+
+    let (lines1, lines2) = name_lines(sq)
+    let (ty, cx): (u64, u64) =
+        if side == 0 { (y + 32 + 99, x + 80) }
+        else if side == 1 { (y + 80, x + 99) }
+        else if side == 2 { (y + 99, x + 80) }
+        else { (y + 80, x + 32 + 99) }
+
+    if lines2 == "" {
+        svg.push("<text x=\"${cx}\" y=\"${ty - 8}\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"18\" font-weight=\"bold\" fill=\"#111111\">${lines1}</text>\n")
+        svg.push("<text x=\"${cx}\" y=\"${ty + 32}\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"28\" font-weight=\"bold\" fill=\"#111111\">${pct2(land, turns)}</text>\n")
+    } else {
+        svg.push("<text x=\"${cx}\" y=\"${ty - 24}\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"17\" font-weight=\"bold\" fill=\"#111111\">${lines1}</text>\n")
+        svg.push("<text x=\"${cx}\" y=\"${ty + 1}\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"17\" font-weight=\"bold\" fill=\"#111111\">${lines2}</text>\n")
+        svg.push("<text x=\"${cx}\" y=\"${ty + 38}\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"27\" font-weight=\"bold\" fill=\"#111111\">${pct2(land, turns)}</text>\n")
+    }
+    svg
+}
+
+priv fn stat_card(x: u64, y: u64, title: str, val: str) -> str {
+    let svg = "<rect x=\"${x}\" y=\"${y}\" width=\"560\" height=\"240\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"3\" rx=\"16\"/>\n"
+    svg.push("<text x=\"${x + 280}\" y=\"${y + 88}\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"28\" font-weight=\"bold\" fill=\"#334155\">${title}</text>\n")
+    svg.push("<text x=\"${x + 280}\" y=\"${y + 162}\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"34\" font-weight=\"bold\" fill=\"#c1121f\">${val}</text>\n")
+    svg
+}
+
+priv fn read_counts() -> (Vec<u64>, Vec<u64>, u64) needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.Overflow } {
+    let text = std.sys.Fs.read_text("stats.csv")?
+    let lines = text.trim().lines()
+    let lands: Vec<u64> = []
+    let turns_vec: Vec<u64> = []
+    for i in 1..lines.len() {
+        let cols = lines[i].split(",")
+        lands.push(std.num.parse_u64(cols[1])?)
+        turns_vec.push(std.num.parse_u64(cols[3])?)
+    }
+    let total_turns = 0
+    for t in turns_vec {
+        total_turns += t
+    }
+    (lands, turns_vec, total_turns)
+}
+
+priv fn build_svg(lands: Vec<u64>, turns_vec: Vec<u64>, turns: u64) -> str {
+    let svg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"2000\" height=\"2000\" viewBox=\"0 0 2000 2000\">\n"
+    svg.push("<defs><linearGradient id=\"heatbar\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\">")
+    svg.push("<stop offset=\"0%\" stop-color=\"#e3f2fd\"/><stop offset=\"33.33%\" stop-color=\"#fff59d\"/>")
+    svg.push("<stop offset=\"66.67%\" stop-color=\"#ffab40\"/><stop offset=\"100%\" stop-color=\"#ef5350\"/></linearGradient></defs>\n")
+    svg.push("<rect x=\"0\" y=\"0\" width=\"2000\" height=\"2000\" fill=\"#efe9d8\"/>\n")
+    svg.push("<rect x=\"280\" y=\"280\" width=\"1440\" height=\"1440\" fill=\"#f8f4e8\" stroke=\"#222222\" stroke-width=\"4\"/>\n")
+
+    // Bottom row: corners 10 (left) and 0 (right), inner 1..9 right-to-left
+    svg.push(corner_svg(0, 1720, 1720, lands[0], turns))
+    svg.push(corner_svg(10, 50, 1720, lands[10], turns))
+    for k in 1..10 {
+        let x = 280 + (9 - k) * 160
+        svg.push(cell_svg(k, x, 1720, 0, lands[k], turns))
+    }
+
+    // Left column: corner 20 (top-left), inner 11..19 bottom-to-top
+    svg.push(corner_svg(20, 50, 50, lands[20], turns))
+    for k in 11..20 {
+        let y = 1560 - (k - 11) * 160
+        svg.push(cell_svg(k, 50, y, 1, lands[k], turns))
+    }
+
+    // Top row: corner 30 (top-right), inner 21..29 left-to-right
+    svg.push(corner_svg(30, 1720, 50, lands[30], turns))
+    for k in 21..30 {
+        let x = 280 + (k - 21) * 160
+        svg.push(cell_svg(k, x, 50, 2, lands[k], turns))
+    }
+
+    // Right column: inner 31..39 top-to-bottom
+    for k in 31..40 {
+        let y = 280 + (k - 31) * 160
+        svg.push(cell_svg(k, 1720, y, 3, lands[k], turns))
+    }
+
+    // Center artwork and legend
+    svg.push("<text x=\"1000\" y=\"510\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"78\" font-weight=\"bold\" fill=\"#c1121f\" letter-spacing=\"3\">MONOPOLY</text>\n")
+    svg.push("<text x=\"1000\" y=\"580\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"44\" font-weight=\"bold\" fill=\"#1f2937\" letter-spacing=\"2\">LANDING RATES</text>\n")
+    svg.push("<text x=\"1000\" y=\"645\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"26\" fill=\"#374151\">Expected landings on each square per turn (5,000,000 simulated turns)</text>\n")
+
+    // Heatmap legend bar
+    svg.push("<rect x=\"600\" y=\"720\" width=\"800\" height=\"48\" fill=\"url(#heatbar)\" stroke=\"#222222\" stroke-width=\"2\" rx=\"8\"/>\n")
+    svg.push("<text x=\"600\" y=\"808\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"24\" font-weight=\"bold\" fill=\"#222222\">2.2%</text>\n")
+    svg.push("<text x=\"1400\" y=\"808\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"24\" font-weight=\"bold\" fill=\"#222222\">3.6%+</text>\n")
+    svg.push("<text x=\"1000\" y=\"808\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"22\" fill=\"#222222\">Landings per turn color scale</text>\n")
+
+    // Four stat cards in a 2x2 grid
+    svg.push(stat_card(410, 900, "Top square: Jail", "${pct2(lands[10], turns)} landings / turn"))
+    svg.push(stat_card(1030, 900, "Top property: Illinois", "${pct2(lands[24], turns)} landings / turn"))
+    svg.push(stat_card(410, 1180, "GO landings", "${pct2(lands[0], turns)} landings / turn"))
+    svg.push(stat_card(1030, 1180, "Chance 22 landings", "${pct2(lands[22], turns)} landings / turn"))
+
+    // Footer notes in center
+    svg.push("<text x=\"1000\" y=\"1520\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"24\" fill=\"#334155\">Rules: stay in Jail as long as possible (GOOJF on turn 3); jail-escape doubles re-roll same turn</text>\n")
+    svg.push("<text x=\"1000\" y=\"1564\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"24\" fill=\"#334155\">Physical shuffled 16-card decks, held GOOJF out of deck; GO / corners show landing rates</text>\n")
+    svg.push("<text x=\"1000\" y=\"1630\" text-anchor=\"middle\" font-family=\"DejaVu Sans\" font-size=\"22\" fill=\"#64748b\">Colored bands mark property groups and railroads/utilities. Generated mathematically in Blood.</text>\n")
+
+    svg.push("</svg>\n")
+    svg
+}
+
+pub fn main() needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.Overflow } {
+    let (lands, turns_vec, turns) = read_counts()?
+    let svg = build_svg(lands, turns_vec, turns)
+    std.sys.write_text("board.svg", svg)?
+}
