@@ -1,0 +1,37 @@
+=== 5000000-turn Monopoly movement simulation (Blood) ===
+Jail policy: stay as long as possible (try doubles; use held GOOJF or pay $50 on turn 3)
+Custom rule: jail-escape doubles roll again in the same turn
+Physical 16-card decks; GOOJF held out of deck until used; Reading RR on Chance
+
+Totals: turns=5000000, dice-pair rolls=5934727, single dice thrown=11869454, landing_events=6063509, turns_spent_in_jail=563192 (11.2638%), GOOJF used (chance=22763, cc=22130)
+
+--- Red properties: end-of-turn square (share of 5000000 turns) ---
+turn_end | Illinois (24) | 149805 | 2.9961%
+turn_end | Kentucky (21) | 131079 | 2.6216%
+turn_end | Indiana (23) | 128726 | 2.5745%
+
+--- Red properties: end-of-roll position (share of all dice rolls, after cards) ---
+roll_end | Illinois (24) | 178070 | 3.0005%
+roll_end | Kentucky (21) | 154872 | 2.6096%
+roll_end | Indiana (23) | 153176 | 2.5810%
+
+--- Red properties: every square touched (share of all landing events, incl. pre-card squares) ---
+land | Illinois (24) | 178070 | 2.9367%
+land | Kentucky (21) | 154872 | 2.5542%
+land | Indiana (23) | 153176 | 2.5262%
+
+--- Brown properties ---
+Mediterranean (1): land=119694, turn_end=96965, land/turn=2.3939%, turn_end/turn=1.9393%
+Baltic (3): land=121626, turn_end=99957, land/turn=2.4325%, turn_end/turn=1.9991%
+
+--- Top 10 properties by end-of-turn frequency ---
+  #1 Illinois (24): 149805 (2.9961%)
+  #2 New York (19): 144011 (2.8802%)
+  #3 B&O RR (25): 142471 (2.8494%)
+  #4 Reading RR (5): 136364 (2.7273%)
+  #5 Penn RR (15): 135110 (2.7022%)
+  #6 Water Works (28): 131223 (2.6245%)
+  #7 Kentucky (21): 131079 (2.6216%)
+  #8 Tennessee (18): 128908 (2.5782%)
+  #9 Indiana (23): 128726 (2.5745%)
+  #10 North Carolina (32): 127012 (2.5402%)
