@@ -409,8 +409,14 @@ priv fn build_csv(sim: BoardSim) -> str {
     csv_text
 }
 
+
+// Sample size derived from 100M-turn block pilot: 95% CI half-width <= 0.005 percentage
+// points on every property's landings-per-turn rate requires N >= 44,794,251 (see README).
+// Rounded up to the nearest million (and kept above 5,000,000): 45,000,000 turns.
+const SIM_TURNS: u64 = 45000000
+
 pub fn main() needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError } {
-    let turns: u64 = 5000000
+    let turns: u64 = SIM_TURNS
     let sim = new_sim(42)
     for t in 0..turns {
         sim.step_turn()
